@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import software.amazon.awssdk.regions.Region;
 
-class AppEmailConfTest {
+class CustomEmailConfTest {
   /** Stands for the generated EmailConf, whatever sender POJA puts in it. */
   @Configuration
   static class GeneratedLikeEmailConf {
@@ -21,7 +21,8 @@ class AppEmailConfTest {
   @Test
   void injected_email_conf_uses_the_geo_jobs_sender_not_the_generated_one() {
     try (var context =
-        new AnnotationConfigApplicationContext(GeneratedLikeEmailConf.class, AppEmailConf.class)) {
+        new AnnotationConfigApplicationContext(
+            GeneratedLikeEmailConf.class, CustomEmailConf.class)) {
       assertEquals("lou@birdia.fr", context.getBean(EmailConf.class).getSesSource());
     }
   }

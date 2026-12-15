@@ -21,11 +21,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-import app.bpartners.geojobs.concurrency.AppWorkers;
+import app.bpartners.geojobs.concurrency.CustomWorkers;
 import app.bpartners.geojobs.endpoint.rest.model.DelimitationType;
 import app.bpartners.geojobs.endpoint.rest.model.GeoServerParameter;
 import app.bpartners.geojobs.endpoint.rest.model.GeoServerProperties;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.BucketObjectCopier;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionRepository;
@@ -60,7 +59,6 @@ class DetectionReuseServiceTest {
   DetectionRepository detectionRepository = mock();
   InferenceSignatureComputer signatureComputer = mock();
   BucketObjectCopier bucketObjectCopier = mock();
-  AppBucketComponent bucketComponent = mock();
   CustomBucketComponent customBucketComponent = mock();
   DetectionSucceededService detectionSucceededService = mock();
   DetectionReuseService subject =
@@ -68,9 +66,8 @@ class DetectionReuseServiceTest {
           detectionRepository,
           signatureComputer,
           bucketObjectCopier,
-          bucketComponent,
           customBucketComponent,
-          new AppWorkers(),
+          new CustomWorkers(),
           detectionSucceededService,
           ZoneSimilarityConf.defaults());
 
@@ -379,7 +376,7 @@ class DetectionReuseServiceTest {
   }
 
   private void whenZoneImages(String sourceId, String... keys) {
-    when(bucketComponent.getBucketName()).thenReturn("bucket");
+    when(customBucketComponent.getBucketName()).thenReturn("bucket");
     when(customBucketComponent.listObjects("bucket", "zone_images/" + sourceId))
         .thenReturn(
             java.util.Arrays.stream(keys).map(key -> S3Object.builder().key(key).build()).toList());
@@ -489,9 +486,8 @@ class DetectionReuseServiceTest {
             detectionRepository,
             signatureComputer,
             bucketObjectCopier,
-            bucketComponent,
             customBucketComponent,
-            new AppWorkers(),
+            new CustomWorkers(),
             detectionSucceededService,
             new ZoneSimilarityConf(false, 0.95, 1.0));
     whenNearby(List.of(nearbySource("near", SHIFTED_40_CM)));

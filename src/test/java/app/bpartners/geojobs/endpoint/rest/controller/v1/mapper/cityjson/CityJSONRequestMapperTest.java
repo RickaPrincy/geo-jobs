@@ -7,13 +7,13 @@ import static org.mockito.Mockito.mock;
 
 import app.bpartners.geojobs.endpoint.rest.model.DelimitationObjectType;
 import app.bpartners.geojobs.endpoint.rest.model.ThreeDRequest;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.model.cityjson.CityJSONRequestStatus;
 import app.bpartners.geojobs.repository.model.cityjson.CityJSONRequestStep;
 import org.junit.jupiter.api.Test;
 
 class CityJSONRequestMapperTest {
-  CityJSONRequestMapper subject = new CityJSONRequestMapper(mock(AppBucketComponent.class));
+  CityJSONRequestMapper subject = new CityJSONRequestMapper(mock(CustomBucketComponent.class));
 
   @Test
   void map_the_analysis_project_of_the_request() {

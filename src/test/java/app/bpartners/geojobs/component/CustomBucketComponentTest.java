@@ -2,13 +2,22 @@ package app.bpartners.geojobs.component;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import app.bpartners.geojobs.file.bucket.BucketComponent;
 import app.bpartners.geojobs.file.bucket.BucketConf;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
+import app.bpartners.geojobs.file.hash.FileHash;
+import app.bpartners.geojobs.file.hash.FileHashAlgorithm;
+import java.io.File;
+import java.net.URI;
+import java.time.Duration;
 import java.util.Arrays;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 import lombok.NonNull;
@@ -17,13 +26,48 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.*;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
+import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
+import software.amazon.awssdk.services.s3.presigner.model.PresignedGetObjectRequest;
 import software.amazon.awssdk.transfer.s3.S3TransferManager;
 import software.amazon.awssdk.transfer.s3.model.DownloadFileRequest;
 import software.amazon.awssdk.transfer.s3.model.FileDownload;
 
 public class CustomBucketComponentTest {
   BucketConf bucketConfMock = mock();
-  CustomBucketComponent subject = new CustomBucketComponent(bucketConfMock);
+  BucketComponent bucketComponentMock = mock();
+  CustomBucketComponent subject = new CustomBucketComponent(bucketConfMock, bucketComponentMock);
+
+  @Test
+  void upload_and_bucket_name_use_the_poja_component() {
+    var file = new File("f");
+    var hash = new FileHash(FileHashAlgorithm.NONE, null);
+    when(bucketComponentMock.upload(file, "key")).thenReturn(hash);
+    when(bucketComponentMock.getBucketName()).thenReturn("bucket");
+
+    assertEquals(hash, subject.upload(file, "key"));
+    assertEquals("bucket", subject.getBucketName());
+  }
+
+  @Test
+  void presign_with_default_duration_and_null_key() throws Exception {
+    S3Presigner presignerMock = mock();
+    PresignedGetObjectRequest presignedMock = mock();
+    when(presignedMock.url()).thenReturn(new URI("https://s3/key").toURL());
+    when(presignerMock.presignGetObject(any(GetObjectPresignRequest.class)))
+        .thenReturn(presignedMock);
+    when(bucketConfMock.getS3Presigner()).thenReturn(presignerMock);
+    when(bucketConfMock.getBucketName()).thenReturn("bucket");
+
+    assertEquals("https://s3/key", subject.presign("key"));
+    assertEquals("https://s3/key", subject.presign("key", Duration.ofMinutes(5)).toString());
+    assertEquals(
+        "https://s3/key",
+        subject.presign("key", Duration.ofMinutes(5), Optional.of("name.zip")).toString());
+    assertNull(subject.presign((String) null));
+    verify(presignerMock, org.mockito.Mockito.times(3))
+        .presignGetObject(any(GetObjectPresignRequest.class));
+  }
 
   @Test
   void list_objects_ok() {

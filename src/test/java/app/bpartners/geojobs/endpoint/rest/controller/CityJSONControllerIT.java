@@ -17,7 +17,7 @@ import app.bpartners.geojobs.endpoint.rest.controller.v1.mapper.FeatureMapper;
 import app.bpartners.geojobs.endpoint.rest.model.*;
 import app.bpartners.geojobs.endpoint.rest.security.AuthProvider;
 import app.bpartners.geojobs.endpoint.rest.security.model.Principal;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.model.exception.BadRequestException;
 import app.bpartners.geojobs.service.threed.ThreedApiClient;
 import java.math.BigDecimal;
@@ -36,7 +36,7 @@ class CityJSONControllerIT extends FacadeIT {
   @Autowired FeatureMapper featureMapper;
 
   @MockBean AuthProvider authProviderMock;
-  @MockBean AppBucketComponent bucketComponentMock;
+  @MockBean CustomBucketComponent bucketComponentMock;
   @MockBean EventProducer<CityJSONRequestCreated> eventProducerMock;
   @MockBean EventBridgeClient eventBridgeClient;
   @MockBean ThreedApiClient threedApiClientMock;

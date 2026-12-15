@@ -9,7 +9,7 @@ import static java.time.Instant.now;
 import app.bpartners.geojobs.endpoint.rest.controller.mapper.cityjson.CityJSONDelimitationObjectTypeMapper;
 import app.bpartners.geojobs.endpoint.rest.controller.v1.mapper.FeatureMapper;
 import app.bpartners.geojobs.endpoint.rest.model.*;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.model.lidar.LidarProcessorType;
 import app.bpartners.geojobs.repository.model.cityjson.CityJSON;
 import app.bpartners.geojobs.service.dashboard.AnalysisProjectKeys;
@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class CityJSONRequestMapper {
-  private final AppBucketComponent bucketComponent;
+  private final CustomBucketComponent bucketComponent;
 
   public CityJSONRequest toRest(
       app.bpartners.geojobs.repository.model.cityjson.CityJSONRequest cityJSONRequest) {

@@ -10,7 +10,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import app.bpartners.geojobs.endpoint.rest.model.*;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.model.detection.Detection;
 import app.bpartners.geojobs.service.geojson.GeometryConverter;
@@ -32,14 +31,12 @@ class DetectionFeaturesResultImageRetrieverTest {
   private static final String PRE_SIGNED_S3_URL = "http://presigned-s3-url.com";
   private static final String IMAGE_URL_FROM_RETRIEVER = "http://primary-image-url.com";
   private static final String VGG_URL_FROM_RETRIEVER = "http://primary-vgg-url.com";
-  AppBucketComponent bucketComponentMock = mock();
   CustomBucketComponent customBucketComponentMock = mock();
   GeometryConverter geometryConverter = new GeometryConverter();
   DetectionImageAttributeRetriever imageAttributeRetrieverMock = mock();
   DetectionVggAttributeRetriever vggAttributeRetrieverMock = mock();
   DetectionFeaturesResultImageRetriever subject =
       new DetectionFeaturesResultImageRetriever(
-          bucketComponentMock,
           customBucketComponentMock,
           geometryConverter,
           imageAttributeRetrieverMock,
@@ -130,7 +127,7 @@ class DetectionFeaturesResultImageRetrieverTest {
     when(detectionMock.getGeoServerProperties())
         .thenReturn(
             new GeoServerProperties().geoServerParameter(new GeoServerParameter().layers(layer)));
-    when(bucketComponentMock.presign(
+    when(customBucketComponentMock.presign(
             layer + "/extended_original_" + longitude + "_" + latitude + ".jpg",
             Duration.ofHours(1L)))
         .thenReturn(new URI(PRE_SIGNED_S3_URL).toURL());
@@ -185,7 +182,7 @@ class DetectionFeaturesResultImageRetrieverTest {
     when(detectionMock.getGeoServerProperties())
         .thenReturn(
             new GeoServerProperties().geoServerParameter(new GeoServerParameter().layers(layer)));
-    when(bucketComponentMock.presign(
+    when(customBucketComponentMock.presign(
             layer + "/extended_original_" + longitude + "_" + latitude + ".jpg",
             Duration.ofHours(1L)))
         .thenThrow(AwsServiceException.class);
@@ -225,7 +222,7 @@ class DetectionFeaturesResultImageRetrieverTest {
     var actual = subject.apply(detectionMock);
 
     assertEquals(features.toString(), actual.toString());
-    verify(bucketComponentMock, never()).presign(any(), any());
+    verify(customBucketComponentMock, never()).presign(any(), any());
   }
 
   private List<Feature> expectedFeaturesContainingImageUrl(

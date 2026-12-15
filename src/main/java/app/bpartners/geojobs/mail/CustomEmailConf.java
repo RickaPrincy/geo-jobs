@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import software.amazon.awssdk.regions.Region;
+import software.amazon.awssdk.services.ses.SesClient;
 
 /**
  * Keeps the SES sender of geo-jobs out of the generated {@link EmailConf}, which POJA overwrites on
@@ -12,13 +13,30 @@ import software.amazon.awssdk.regions.Region;
  * wherever an {@link EmailConf} is injected.
  */
 @Configuration
-public class AppEmailConf {
+public class CustomEmailConf {
   public static final String SES_SOURCE = "lou@birdia.fr";
 
   @Bean
   @Primary
   public EmailConf geoJobsEmailConf(
       @Value("${geojobs.ses.source:" + SES_SOURCE + "}") String sesSource) {
-    return new EmailConf(sesSource, Region.EU_WEST_3);
+    return new GeoJobsEmailConf(sesSource);
+  }
+
+  /**
+   * {@link EmailConf#getSesClient()} builds a new client on each call when the instance is not
+   * proxied by Spring, so the client is built once here.
+   */
+  private static class GeoJobsEmailConf extends EmailConf {
+    private final SesClient sesClient = SesClient.builder().region(Region.EU_WEST_3).build();
+
+    GeoJobsEmailConf(String sesSource) {
+      super(sesSource, Region.EU_WEST_3);
+    }
+
+    @Override
+    public SesClient getSesClient() {
+      return sesClient;
+    }
   }
 }

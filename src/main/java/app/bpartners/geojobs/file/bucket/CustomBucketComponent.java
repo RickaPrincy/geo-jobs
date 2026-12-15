@@ -2,6 +2,7 @@ package app.bpartners.geojobs.file.bucket;
 
 import static java.io.File.createTempFile;
 
+import app.bpartners.geojobs.file.hash.FileHash;
 import java.io.File;
 import java.net.URL;
 import java.time.Duration;
@@ -23,8 +24,30 @@ import software.amazon.awssdk.transfer.s3.model.FileDownload;
 @AllArgsConstructor
 public class CustomBucketComponent {
   private static final int MIN_TEMP_FILE_PREFIX_LENGTH = 3;
+  private static final Duration DEFAULT_PRE_SIGNED_URL_DURATION = Duration.ofHours(1L);
 
   private final BucketConf bucketConf;
+  // POJA generated, only its upload and bucket name are reused
+  private final BucketComponent bucketComponent;
+
+  public FileHash upload(File file, String bucketKey) {
+    return bucketComponent.upload(file, bucketKey);
+  }
+
+  public String getBucketName() {
+    return bucketComponent.getBucketName();
+  }
+
+  public URL presign(String bucketKey, Duration expiration) {
+    return presign(bucketKey, expiration, Optional.empty());
+  }
+
+  public String presign(String bucketKey) {
+    if (bucketKey == null) {
+      return null;
+    }
+    return presign(bucketKey, DEFAULT_PRE_SIGNED_URL_DURATION).toString();
+  }
 
   public URL presign(String bucketKey, Duration expiration, Optional<String> fileName) {
     var requestBuilder =

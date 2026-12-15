@@ -6,7 +6,6 @@ import app.bpartners.geojobs.endpoint.rest.model.Feature;
 import app.bpartners.geojobs.endpoint.rest.model.MultiPolygon;
 import app.bpartners.geojobs.endpoint.rest.model.Point;
 import app.bpartners.geojobs.endpoint.rest.model.Polygon;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.model.detection.Detection;
 import app.bpartners.geojobs.service.geojson.GeometryConverter;
@@ -24,7 +23,6 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class DetectionFeaturesResultImageRetriever implements Function<Detection, List<Feature>> {
-  private final AppBucketComponent bucketComponent;
   private final CustomBucketComponent customBucketComponent;
   private final GeometryConverter geometryConverter;
   private final DetectionImageAttributeRetriever imageAttributeRetriever;
@@ -156,7 +154,7 @@ public class DetectionFeaturesResultImageRetriever implements Function<Detection
 
   private void addPropertyIfFileKeyExist(String fileKey, Feature feature, String fileProperty) {
     var fileExist =
-        customBucketComponent.listObjects(bucketComponent.getBucketName(), fileKey).stream()
+        customBucketComponent.listObjects(customBucketComponent.getBucketName(), fileKey).stream()
             .findAny()
             .isPresent();
     if (fileExist) {

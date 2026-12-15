@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.data.domain.Pageable.unpaged;
 
 import app.bpartners.geojobs.endpoint.rest.model.DetectionExportAttribute;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.CityJSONRequestRepository;
 import app.bpartners.geojobs.repository.CommunityAuthorizationRepository;
 import app.bpartners.geojobs.repository.model.cityjson.CityJSONRequest;
@@ -32,7 +32,7 @@ class CityJSONRequestExportServiceTest {
   CommunityAuthorizationRepository communityAuthorizationRepositoryMock = mock();
   CityJSONRequestRepository cityJSONRequestRepositoryMock = mock();
   CityJSONRequestConverter cityJSONRequestConverterMock = mock();
-  AppBucketComponent bucketComponentMock = mock();
+  CustomBucketComponent bucketComponentMock = mock();
 
   CityJSONRequestExportService subject =
       new CityJSONRequestExportService(

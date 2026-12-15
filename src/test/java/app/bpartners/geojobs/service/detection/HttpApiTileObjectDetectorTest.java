@@ -32,7 +32,6 @@ import app.bpartners.geojobs.endpoint.rest.model.DetectableObjectModel;
 import app.bpartners.geojobs.endpoint.rest.model.ModelName;
 import app.bpartners.geojobs.endpoint.rest.model.TileCoordinates;
 import app.bpartners.geojobs.file.FileWriter;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.BucketConf;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionFileObjectRepository;
@@ -91,7 +90,6 @@ class HttpApiTileObjectDetectorTest {
   private final ModelVersionConf modelVersionConfMock = mock();
   private final LambdaFallbackConf lambdaFallbackConfMock = mock();
   private final DetectionFileObjectRepository detectionFileObjectRepositoryMock = mock();
-  private final AppBucketComponent bucketComponentMock = mock();
   private final FileWriter fileWriterMock = mock();
   private final RestTemplate restTemplateMock = mock();
   private final InferenceApiClient inferenceApiClientMock = mock();
@@ -110,7 +108,6 @@ class HttpApiTileObjectDetectorTest {
           new DetectionResponseAggregatorV1(),
           new DetectionResponseV1ToV2Mapper(),
           detectionFileObjectRepositoryMock,
-          bucketComponentMock,
           fileWriterMock,
           objectMapper,
           restTemplateMock,
@@ -593,7 +590,7 @@ class HttpApiTileObjectDetectorTest {
     assertTrue(persisted.getFirst().getBucketKey().startsWith("dummyTileBucketPath_response_v2_"));
     assertTrue(persisted.getFirst().getBucketKey().endsWith(".json"));
     assertFalse(persisted.getFirst().getFileName().contains("/"));
-    verify(bucketComponentMock).upload(any(), eq(persisted.getFirst().getBucketKey()));
+    verify(customBucketComponentMock).upload(any(), eq(persisted.getFirst().getBucketKey()));
   }
 
   @Test

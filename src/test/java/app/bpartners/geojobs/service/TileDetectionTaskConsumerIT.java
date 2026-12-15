@@ -12,7 +12,6 @@ import static org.mockito.Mockito.*;
 import app.bpartners.geojobs.endpoint.rest.controller.v1.mapper.DetectableObjectTypeMapper;
 import app.bpartners.geojobs.endpoint.rest.model.*;
 import app.bpartners.geojobs.file.FileWriter;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.BucketConf;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionFileObjectRepository;
@@ -76,7 +75,6 @@ class TileDetectionTaskConsumerIT {
   FileWriter fileWriterMock = mock();
   ObjectMapper objectMapperMock = mock();
   DetectionMapper detectionMapper = new DetectionMapper(tileValidator);
-  AppBucketComponent bucketComponentMock = mock();
   HttpApiTileObjectDetector objectsDetector =
       new HttpApiTileObjectDetector(
           objectMapper,
@@ -88,7 +86,6 @@ class TileDetectionTaskConsumerIT {
           detectionResponseAggregatorV1,
           detectionResponseV1ToV2Mapper,
           detectionFileObjectRepositoryMock,
-          bucketComponentMock,
           fileWriterMock,
           objectMapperMock,
           new RestTemplate(),
@@ -119,7 +116,7 @@ class TileDetectionTaskConsumerIT {
           maskRetriever,
           roofCoveringDetector,
           detectionObjectHistoryRepositoryMock,
-          bucketComponentMock,
+          customBucketComponentMock,
           tileCoordinatesPolygonIntersection,
           filePolygonDrawer,
           detectedTileVggExtractor,

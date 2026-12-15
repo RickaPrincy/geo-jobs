@@ -11,7 +11,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import app.bpartners.geojobs.endpoint.event.model.zone.DetectionQualityControlFinished;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.mail.Email;
 import app.bpartners.geojobs.mail.Mailer;
 import app.bpartners.geojobs.repository.model.detection.Detection;
@@ -30,7 +30,7 @@ class DetectionQualityControlFinishedServiceTest {
 
   Mailer mailerMock = mock();
   EmailRecipientResolver emailRecipientResolverMock = mock();
-  AppBucketComponent bucketComponentMock = mock();
+  CustomBucketComponent bucketComponentMock = mock();
   HTMLTemplateParser htmlTemplateParserMock = mock();
   DetectionQualityControlFinishedService subject =
       new DetectionQualityControlFinishedService(

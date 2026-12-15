@@ -2,8 +2,7 @@ package app.bpartners.geojobs.service;
 
 import static java.util.UUID.randomUUID;
 
-import app.bpartners.geojobs.concurrency.AppWorkers;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.concurrency.CustomWorkers;
 import app.bpartners.geojobs.file.bucket.BucketObjectCopier;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionRepository;
@@ -50,9 +49,8 @@ public class DetectionReuseService {
   private final DetectionRepository detectionRepository;
   private final InferenceSignatureComputer inferenceSignatureComputer;
   private final BucketObjectCopier bucketObjectCopier;
-  private final AppBucketComponent bucketComponent;
   private final CustomBucketComponent customBucketComponent;
-  private final AppWorkers workers;
+  private final CustomWorkers workers;
   private final DetectionSucceededService detectionSucceededService;
   private final ZoneSimilarityConf zoneSimilarityConf;
 
@@ -227,7 +225,7 @@ public class DetectionReuseService {
   private Map<String, String> zoneImageKeysToCopy(Detection source, Detection target) {
     var existingKeys =
         customBucketComponent
-            .listObjects(bucketComponent.getBucketName(), ZONE_IMAGES_FOLDER + source.getId())
+            .listObjects(customBucketComponent.getBucketName(), ZONE_IMAGES_FOLDER + source.getId())
             .stream()
             .map(S3Object::key)
             .collect(Collectors.toSet());

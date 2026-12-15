@@ -12,7 +12,7 @@ import app.bpartners.geojobs.endpoint.event.model.FeatureRoofSlopeAndHeightReque
 import app.bpartners.geojobs.endpoint.event.model.FeatureVggRequested;
 import app.bpartners.geojobs.endpoint.rest.controller.v1.mapper.FeatureMapper;
 import app.bpartners.geojobs.endpoint.rest.model.Feature;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionRepository;
 import app.bpartners.geojobs.repository.model.cityjson.CityJSONRequest;
 import app.bpartners.geojobs.repository.model.detection.Detection;
@@ -36,7 +36,7 @@ public class FeatureRoofSlopeAndHeightRequestedService
   private static final String ROOF_HEIGHT_DATA_STATUS_PROPERTY_NAME = "roof_height_data_status";
   private final DetectionRepository detectionRepository;
   private final CityJSONSafeModeProcessor cityJSONSafeModeProcessor;
-  private final AppBucketComponent bucketComponent;
+  private final CustomBucketComponent bucketComponent;
   private final EventProducer eventProducer;
   private final EntityManager entityManager;
 

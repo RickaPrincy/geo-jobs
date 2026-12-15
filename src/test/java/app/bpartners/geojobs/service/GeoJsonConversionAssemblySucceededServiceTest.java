@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
 import app.bpartners.geojobs.endpoint.event.model.GeoJsonConversionAssemblySucceeded;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.job.model.JobStatus;
 import app.bpartners.geojobs.repository.DetectionRepository;
 import app.bpartners.geojobs.repository.ZoneDetectionJobRepository;
@@ -31,7 +31,7 @@ class GeoJsonConversionAssemblySucceededServiceTest {
   DetectionFinishedMailer detectionFinishedMailerMock = mock();
   HTMLTemplateParser htmlTemplateParser = new HTMLTemplateParser();
   DetectionRepository detectionRepositoryMock = mock(DetectionRepository.class);
-  AppBucketComponent bucketComponentMock = mock(AppBucketComponent.class);
+  CustomBucketComponent bucketComponentMock = mock(CustomBucketComponent.class);
 
   ZoneDetectionJobRepository zoneDetectionJobRepositoryMock =
       mock(ZoneDetectionJobRepository.class);

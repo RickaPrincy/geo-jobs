@@ -15,7 +15,7 @@ import static java.util.stream.Collectors.groupingBy;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import app.bpartners.geojobs.concurrency.AppWorkers;
+import app.bpartners.geojobs.concurrency.CustomWorkers;
 import app.bpartners.geojobs.endpoint.event.EventProducer;
 import app.bpartners.geojobs.endpoint.event.model.zone.ImportedZoneTilingJobSaved;
 import app.bpartners.geojobs.endpoint.event.model.zone.ZoneTilingJobWithoutTasksCreated;
@@ -76,7 +76,7 @@ public class ZoneTilingJobServiceTest {
   ZoomMapper zoomMapper = mock();
   TilingTaskMapper tilingTaskMapper = mock();
   TilingTaskConsumer tilingTaskConsumerMock = mock();
-  AppWorkers workersMock = mock();
+  CustomWorkers workersMock = mock();
   BuildingFinder buildingFinderMock = mock();
   ZoneTilingJobService subject =
       new ZoneTilingJobService(

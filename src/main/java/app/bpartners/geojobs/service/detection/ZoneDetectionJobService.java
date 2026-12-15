@@ -7,7 +7,7 @@ import static app.bpartners.geojobs.repository.model.detection.ZoneDetectionJob.
 import static java.time.Instant.now;
 import static java.util.UUID.randomUUID;
 
-import app.bpartners.geojobs.concurrency.AppWorkers;
+import app.bpartners.geojobs.concurrency.CustomWorkers;
 import app.bpartners.geojobs.endpoint.event.EventProducer;
 import app.bpartners.geojobs.endpoint.event.model.*;
 import app.bpartners.geojobs.endpoint.event.model.annotation.AnnotationJobVerificationSent;
@@ -47,7 +47,7 @@ public class ZoneDetectionJobService extends JobService<ParcelDetectionTask, Zon
   private final MachineDetectedTileRepository machineDetectedTileRepository;
   private final AnnotationDeliveryConfigurationRepository annotationDeliveryConfigurationRepository;
   private final TileDetectionTaskConsumer tileDetectionTaskConsumer;
-  private final AppWorkers workers;
+  private final CustomWorkers workers;
 
   public ZoneDetectionJobService(
       JpaRepository<ZoneDetectionJob, String> repository,
@@ -63,7 +63,7 @@ public class ZoneDetectionJobService extends JobService<ParcelDetectionTask, Zon
       MachineDetectedTileRepository machineDetectedTileRepository,
       AnnotationDeliveryConfigurationRepository annotationDeliveryConfigurationRepository,
       TileDetectionTaskConsumer tileDetectionTaskConsumer,
-      AppWorkers workers) {
+      CustomWorkers workers) {
     super(
         repository,
         jobStatusRepository,

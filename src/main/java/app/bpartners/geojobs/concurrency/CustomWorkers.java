@@ -15,10 +15,10 @@ import org.springframework.stereotype.Component;
 
 @SuppressWarnings("all")
 @Component
-public class AppWorkers {
+public class CustomWorkers {
   private final ExecutorService executorService;
 
-  public AppWorkers() {
+  public CustomWorkers() {
     this.executorService = newVirtualThreadPerTaskExecutor();
   }
 

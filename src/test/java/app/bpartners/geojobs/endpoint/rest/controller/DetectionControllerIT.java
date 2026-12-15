@@ -37,7 +37,6 @@ import app.bpartners.geojobs.endpoint.rest.security.AuthProvider;
 import app.bpartners.geojobs.endpoint.rest.security.authorizer.DetectionAuthorizer;
 import app.bpartners.geojobs.endpoint.rest.security.model.Principal;
 import app.bpartners.geojobs.file.FileWriter;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.job.model.JobStatus;
 import app.bpartners.geojobs.model.exception.BadRequestException;
@@ -96,7 +95,6 @@ class DetectionControllerIT extends FacadeIT {
   @MockBean EventProducer eventProducer;
   @MockBean AnnotationService annotationServiceMock;
   @MockBean HumanDetectionJobRepository humanDetectionJobRepositoryMock;
-  @MockBean AppBucketComponent bucketComponentMock;
   @MockBean ZoneDetectionJobService zoneDetectionJobService;
   @MockBean StatusMapper statusMapper;
   @MockBean DetectableObjectConfigurationRepository detectableObjectConfigurationRepository;
@@ -455,7 +453,7 @@ class DetectionControllerIT extends FacadeIT {
                 .communityOwnerId(communityOwnerId)
                 .build());
     when(customBucketComponent.listObjects(any(), any())).thenReturn(List.of(mock(S3Object.class)));
-    when(bucketComponentMock.presign(any())).thenReturn(presignedUrl);
+    when(customBucketComponent.presign(any())).thenReturn(presignedUrl);
 
     var actual = subject.configureDetectionShapeFile(e2Id, fileWriter.writeAsByte(dummyShapeFile));
 
@@ -501,7 +499,7 @@ class DetectionControllerIT extends FacadeIT {
                 .endToEndId(e2Id)
                 .communityOwnerId(communityOwnerId)
                 .build());
-    when(bucketComponentMock.presign(any())).thenReturn(presignedUrl);
+    when(customBucketComponent.presign(any())).thenReturn(presignedUrl);
 
     var actual = subject.uploadRooferDetectionPdfResult(e2Id, fileWriter.writeAsByte(dummyPdfFile));
 
@@ -554,7 +552,7 @@ class DetectionControllerIT extends FacadeIT {
                 .endToEndId(endToEndDetectionId)
                 .communityOwnerId(communityOwnerId)
                 .build());
-    when(bucketComponentMock.presign(any())).thenReturn(presignedUrl);
+    when(customBucketComponent.presign(any())).thenReturn(presignedUrl);
 
     var actual = subject.configureDetectionExcelFile(endToEndDetectionId, modernExcelFile);
 

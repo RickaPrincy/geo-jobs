@@ -8,8 +8,8 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 
-class AppWorkersTest {
-  AppWorkers subject = new AppWorkers();
+class CustomWorkersTest {
+  CustomWorkers subject = new CustomWorkers();
 
   @Test
   void invoke_all_runs_every_callable() {

@@ -8,7 +8,7 @@ import app.bpartners.geojobs.endpoint.event.EventProducer;
 import app.bpartners.geojobs.endpoint.event.model.GeoJsonConversionAssemblyInitiated;
 import app.bpartners.geojobs.endpoint.event.model.GeoJsonConversionAssemblySucceeded;
 import app.bpartners.geojobs.file.FileWriter;
-import app.bpartners.geojobs.file.bucket.AppBucketComponent;
+import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionRepository;
 import app.bpartners.geojobs.repository.GeoJsonConversionJobRepository;
 import app.bpartners.geojobs.repository.GeoJsonConversionTaskRepository;
@@ -31,7 +31,7 @@ public class GeoJsonConversionAssemblyInitiatedService
     implements Consumer<GeoJsonConversionAssemblyInitiated> {
   private final GeoJsonConversionTaskRepository geoJsonConversionTaskRepository;
   private final GeoJsonConversionJobRepository geoJsonConversionJobRepository;
-  private final AppBucketComponent bucketComponent;
+  private final CustomBucketComponent bucketComponent;
   private final FileWriter fileWriter;
   private final ZoneDetectionJobService zoneDetectionJobService;
   private final DetectionRepository detectionRepository;
