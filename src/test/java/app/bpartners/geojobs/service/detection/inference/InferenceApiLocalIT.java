@@ -16,12 +16,14 @@ import javax.imageio.ImageIO;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.web.client.RestTemplate;
 
 @Slf4j
+@Disabled("Calls the real inference API: needs a valid INFERENCE_API_URL and INFERENCE_API_KEY")
 @EnabledIfEnvironmentVariable(named = "INFERENCE_API_KEY", matches = ".+")
 class InferenceApiLocalIT {
   private static final String TILE_RESOURCE = "images/tile-1.jpg";
