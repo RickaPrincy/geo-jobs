@@ -10,7 +10,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import app.bpartners.geojobs.endpoint.rest.model.*;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.model.detection.Detection;
 import app.bpartners.geojobs.service.geojson.GeometryConverter;
@@ -32,7 +32,7 @@ class DetectionFeaturesResultImageRetrieverTest {
   private static final String PRE_SIGNED_S3_URL = "http://presigned-s3-url.com";
   private static final String IMAGE_URL_FROM_RETRIEVER = "http://primary-image-url.com";
   private static final String VGG_URL_FROM_RETRIEVER = "http://primary-vgg-url.com";
-  BucketComponent bucketComponentMock = mock();
+  AppBucketComponent bucketComponentMock = mock();
   CustomBucketComponent customBucketComponentMock = mock();
   GeometryConverter geometryConverter = new GeometryConverter();
   DetectionImageAttributeRetriever imageAttributeRetrieverMock = mock();

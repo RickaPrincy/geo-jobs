@@ -6,7 +6,7 @@ import static app.bpartners.geojobs.job.model.Status.ProgressionStatus.FINISHED;
 import static java.time.Instant.now;
 import static java.util.UUID.randomUUID;
 
-import app.bpartners.geojobs.concurrency.Workers;
+import app.bpartners.geojobs.concurrency.AppWorkers;
 import app.bpartners.geojobs.endpoint.event.model.FeatureImageRequested;
 import app.bpartners.geojobs.endpoint.event.model.FeatureVggRequested;
 import app.bpartners.geojobs.endpoint.rest.controller.v1.mapper.DetectionFromStatisticRestMapper;
@@ -48,7 +48,7 @@ public class SynchronousDetectionService
   private final FeatureVggRequestedService zoneVggRequestedService;
   private final GeoJsonConversionJobService geoJsonConversionJobService;
   private final ZoneDetectionJobService zoneDetectionJobService;
-  private final Workers workers;
+  private final AppWorkers workers;
   private final DetectableObjectConfigurationRepository detectableObjectConfigurationRepository;
   private final FeatureImageRequestedService featureImageRequestedService;
   private final EntityManager entityManager;

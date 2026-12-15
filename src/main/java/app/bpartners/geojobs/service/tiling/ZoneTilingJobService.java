@@ -7,7 +7,7 @@ import static java.time.Instant.now;
 import static java.util.UUID.randomUUID;
 import static java.util.stream.Collectors.toList;
 
-import app.bpartners.geojobs.concurrency.Workers;
+import app.bpartners.geojobs.concurrency.AppWorkers;
 import app.bpartners.geojobs.endpoint.event.EventProducer;
 import app.bpartners.geojobs.endpoint.event.model.status.ZTJStatusRecomputingSubmitted;
 import app.bpartners.geojobs.endpoint.event.model.tile.ParcelTilingTaskCreated;
@@ -58,7 +58,7 @@ public class ZoneTilingJobService extends JobService<ParcelTilingTask, ZoneTilin
   private final ZoomMapper zoomMapper;
   private final TilingTaskMapper tilingTaskMapper;
   private final TilingTaskConsumer tilingTaskConsumer;
-  private final Workers workers;
+  private final AppWorkers workers;
   private final BuildingFinder buildingFinder;
 
   public ZoneTilingJobService(
@@ -73,7 +73,7 @@ public class ZoneTilingJobService extends JobService<ParcelTilingTask, ZoneTilin
       TilingTaskMapper tilingTaskMapper,
       TaskStatisticRepository taskStatisticRepository,
       TilingTaskConsumer tilingTaskConsumer,
-      Workers workers,
+      AppWorkers workers,
       BuildingFinder buildingFinder) {
     super(
         repository,

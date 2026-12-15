@@ -17,7 +17,7 @@ import static org.mockito.Mockito.when;
 
 import app.bpartners.geojobs.file.ExtensionGuesser;
 import app.bpartners.geojobs.file.FileWriter;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.model.exception.NotImplementedException;
 import app.bpartners.geojobs.repository.CommunityAuthorizationRepository;
 import app.bpartners.geojobs.repository.model.Feature;
@@ -47,7 +47,7 @@ class CityJSONThreedProcessorGenerationTest {
   private static final String COMMUNITY_ID = "communityId";
   private static final String API_KEY = "community-api-key";
 
-  BucketComponent bucketComponentMock = mock();
+  AppBucketComponent bucketComponentMock = mock();
   ThreedApiClient apiClientMock = mock();
   CityJSONThreedProcessor.CityJSONDownloader downloaderMock = mock();
   CommunityAuthorizationRepository communityRepositoryMock = mock();

@@ -21,11 +21,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-import app.bpartners.geojobs.concurrency.Workers;
+import app.bpartners.geojobs.concurrency.AppWorkers;
 import app.bpartners.geojobs.endpoint.rest.model.DelimitationType;
 import app.bpartners.geojobs.endpoint.rest.model.GeoServerParameter;
 import app.bpartners.geojobs.endpoint.rest.model.GeoServerProperties;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.BucketObjectCopier;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionRepository;
@@ -60,7 +60,7 @@ class DetectionReuseServiceTest {
   DetectionRepository detectionRepository = mock();
   InferenceSignatureComputer signatureComputer = mock();
   BucketObjectCopier bucketObjectCopier = mock();
-  BucketComponent bucketComponent = mock();
+  AppBucketComponent bucketComponent = mock();
   CustomBucketComponent customBucketComponent = mock();
   DetectionSucceededService detectionSucceededService = mock();
   DetectionReuseService subject =
@@ -70,7 +70,7 @@ class DetectionReuseServiceTest {
           bucketObjectCopier,
           bucketComponent,
           customBucketComponent,
-          new Workers(),
+          new AppWorkers(),
           detectionSucceededService,
           ZoneSimilarityConf.defaults());
 
@@ -491,7 +491,7 @@ class DetectionReuseServiceTest {
             bucketObjectCopier,
             bucketComponent,
             customBucketComponent,
-            new Workers(),
+            new AppWorkers(),
             detectionSucceededService,
             new ZoneSimilarityConf(false, 0.95, 1.0));
     whenNearby(List.of(nearbySource("near", SHIFTED_40_CM)));

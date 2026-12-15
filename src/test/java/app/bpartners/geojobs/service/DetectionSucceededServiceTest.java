@@ -17,7 +17,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import app.bpartners.geojobs.endpoint.event.model.DetectionSucceeded;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.job.model.JobStatus;
 import app.bpartners.geojobs.model.exception.NotImplementedException;
 import app.bpartners.geojobs.repository.DetectionRepository;
@@ -39,7 +39,7 @@ class DetectionSucceededServiceTest {
   DetectionFinishedMailer detectionFinishedMailerMock = mock();
   HTMLTemplateParser htmlTemplateParserMock = mock();
   DetectionRepository detectionRepositoryMock = mock();
-  BucketComponent bucketComponentMock = mock();
+  AppBucketComponent bucketComponentMock = mock();
   ZoneDetectionJobRepository zoneDetectionJobRepositoryMock = mock();
   DetectionSucceededService subject =
       new DetectionSucceededService(

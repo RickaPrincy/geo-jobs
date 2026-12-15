@@ -6,7 +6,7 @@ import static org.springframework.data.domain.Pageable.unpaged;
 
 import app.bpartners.geojobs.endpoint.rest.model.DetectionExportAttribute;
 import app.bpartners.geojobs.endpoint.rest.model.HealthStatus;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.repository.CityJSONRequestRepository;
 import app.bpartners.geojobs.repository.CommunityAuthorizationRepository;
 import java.time.LocalDate;
@@ -21,7 +21,7 @@ public class CityJSONRequestExportService {
   private final CommunityAuthorizationRepository communityAuthorizationRepository;
   private final CityJSONRequestRepository cityJSONRequestRepository;
   private final CityJSONRequestConverter cityJSONRequestConverter;
-  private final BucketComponent bucketComponent;
+  private final AppBucketComponent bucketComponent;
 
   public String requestExport(
       String communityOwnerIdentifier,

@@ -94,6 +94,23 @@ public class CustomBucketComponentTest {
     actual.delete();
   }
 
+  @ParameterizedTest
+  @ValueSource(strings = {"conf/prod/model-versions/1.0.0.json", "a,b'c\"d.json", "x"})
+  void download_from_configured_bucket_with_sanitized_temp_name_ok(String bucketKey) {
+    S3TransferManager s3TransferManagerMock = mock();
+    FileDownload mockFileDownload = mock();
+    when(mockFileDownload.completionFuture()).thenReturn(CompletableFuture.completedFuture(null));
+    when(s3TransferManagerMock.downloadFile(any(DownloadFileRequest.class)))
+        .thenReturn(mockFileDownload);
+    when(bucketConfMock.getS3TransferManager()).thenReturn(s3TransferManagerMock);
+    when(bucketConfMock.getBucketName()).thenReturn("bucketName");
+
+    var actual = subject.download(bucketKey);
+
+    assertNotNull(actual);
+    actual.delete();
+  }
+
   @NonNull
   private static S3Object[] mockS3Objects() {
     return new S3Object[] {

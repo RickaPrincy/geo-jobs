@@ -9,7 +9,7 @@ import static java.util.UUID.randomUUID;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import app.bpartners.geojobs.concurrency.Workers;
+import app.bpartners.geojobs.concurrency.AppWorkers;
 import app.bpartners.geojobs.endpoint.event.EventProducer;
 import app.bpartners.geojobs.endpoint.event.model.AutoTaskStatisticRecomputingSubmitted;
 import app.bpartners.geojobs.job.model.JobStatus;
@@ -50,7 +50,7 @@ class ZoneDetectionJobServiceTest {
   AnnotationDeliveryConfigurationRepository deliveryConfigurationRepositoryMock = mock();
   MachineDetectedTileRepository machineDetectedTileRepositoryMock = mock();
   TileDetectionTaskConsumer tileDetectionTaskConsumerMock = mock();
-  Workers workersMock = mock();
+  AppWorkers workersMock = mock();
   ZoneDetectionJobService subject =
       new ZoneDetectionJobService(
           jobRepositoryMock,

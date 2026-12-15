@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-import app.bpartners.geojobs.concurrency.Workers;
+import app.bpartners.geojobs.concurrency.AppWorkers;
 import app.bpartners.geojobs.endpoint.event.model.FeatureVggRequested;
 import app.bpartners.geojobs.endpoint.rest.controller.v1.mapper.DetectionFromStatisticRestMapper;
 import app.bpartners.geojobs.endpoint.rest.model.DetectionStep;
@@ -51,7 +51,7 @@ class SynchronousDetectionServiceTest {
   FeatureVggRequestedService featureVggRequestedServiceMock = mock();
   GeoJsonConversionJobService geoJsonConversionJobServiceMock = mock();
   ZoneDetectionJobService zoneDetectionJobServiceMock = mock();
-  Workers workers = new Workers();
+  AppWorkers workers = new AppWorkers();
   DetectableObjectConfigurationRepository objectConfigurationRepositoryMock = mock();
   FeatureImageRequestedService featureImageRequestedServiceMock = mock();
   EntityManager entityManagerMock = mock();

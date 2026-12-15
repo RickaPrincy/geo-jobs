@@ -1,6 +1,6 @@
 package app.bpartners.geojobs.service;
 
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.model.detection.Detection;
 import java.util.function.Function;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class DetectionImageAttributeRetriever implements Function<Detection, String> {
-  private final BucketComponent bucketComponent;
+  private final AppBucketComponent bucketComponent;
   private final CustomBucketComponent customBucketComponent;
 
   @Override

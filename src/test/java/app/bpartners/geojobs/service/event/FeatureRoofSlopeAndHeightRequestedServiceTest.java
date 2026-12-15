@@ -17,7 +17,7 @@ import static org.mockito.Mockito.never;
 import app.bpartners.geojobs.endpoint.event.EventProducer;
 import app.bpartners.geojobs.endpoint.event.model.FeatureRoofSlopeAndHeightRequested;
 import app.bpartners.geojobs.endpoint.event.model.FeatureVggRequested;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.repository.DetectionRepository;
 import app.bpartners.geojobs.repository.model.Feature;
 import app.bpartners.geojobs.repository.model.cityjson.CityJSON;
@@ -41,7 +41,7 @@ class FeatureRoofSlopeAndHeightRequestedServiceTest {
 
   DetectionRepository detectionRepositoryMock = mock();
   CityJSONSafeModeProcessor cityJSONSafeModeProcessorMock = mock();
-  BucketComponent bucketComponentMock = mock();
+  AppBucketComponent bucketComponentMock = mock();
   EntityManager entityManagerMock = mock();
   EventProducer eventProducerMock = mock();
   FeatureRoofSlopeAndHeightRequestedService subject =

@@ -2,8 +2,8 @@ package app.bpartners.geojobs.service;
 
 import static java.util.UUID.randomUUID;
 
-import app.bpartners.geojobs.concurrency.Workers;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.concurrency.AppWorkers;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.BucketObjectCopier;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionRepository;
@@ -50,9 +50,9 @@ public class DetectionReuseService {
   private final DetectionRepository detectionRepository;
   private final InferenceSignatureComputer inferenceSignatureComputer;
   private final BucketObjectCopier bucketObjectCopier;
-  private final BucketComponent bucketComponent;
+  private final AppBucketComponent bucketComponent;
   private final CustomBucketComponent customBucketComponent;
-  private final Workers workers;
+  private final AppWorkers workers;
   private final DetectionSucceededService detectionSucceededService;
   private final ZoneSimilarityConf zoneSimilarityConf;
 

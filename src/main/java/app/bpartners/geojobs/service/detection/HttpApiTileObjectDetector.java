@@ -14,7 +14,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON;
 
 import app.bpartners.geojobs.endpoint.rest.model.DetectableObjectModel;
 import app.bpartners.geojobs.file.FileWriter;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.DetectionFileObjectRepository;
 import app.bpartners.geojobs.repository.model.TileDetectionTask;
@@ -67,7 +67,7 @@ public class HttpApiTileObjectDetector implements TileObjectDetector {
   private final DetectionFileObjectRepository detectionFileObjectRepository;
   private final FileWriter fileWriter;
   private final ObjectMapper objectMapper;
-  private final BucketComponent bucketComponent;
+  private final AppBucketComponent bucketComponent;
   private final RestTemplate restTemplate;
   private final InferenceApiClient inferenceApiClient;
   private final ModelCardResolver modelCardResolver;
@@ -83,7 +83,7 @@ public class HttpApiTileObjectDetector implements TileObjectDetector {
       DetectionResponseAggregatorV1 detectionResponseAggregatorV1,
       DetectionResponseV1ToV2Mapper detectionResponseV1ToV2Mapper,
       DetectionFileObjectRepository detectionFileObjectRepository,
-      BucketComponent bucketComponent,
+      AppBucketComponent bucketComponent,
       FileWriter fileWriter,
       ObjectMapper objectMapper,
       RestTemplate restTemplate,

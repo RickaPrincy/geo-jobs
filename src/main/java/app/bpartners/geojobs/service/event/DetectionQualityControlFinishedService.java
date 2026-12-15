@@ -3,7 +3,7 @@ package app.bpartners.geojobs.service.event;
 import static java.time.Instant.now;
 
 import app.bpartners.geojobs.endpoint.event.model.zone.DetectionQualityControlFinished;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.mail.Email;
 import app.bpartners.geojobs.mail.Mailer;
 import app.bpartners.geojobs.repository.model.detection.Detection;
@@ -27,7 +27,7 @@ public class DetectionQualityControlFinishedService
     implements Consumer<DetectionQualityControlFinished> {
   private Mailer mailer;
   private EmailRecipientResolver emailRecipientResolver;
-  private BucketComponent bucketComponent;
+  private AppBucketComponent bucketComponent;
   private HTMLTemplateParser htmlTemplateParser;
   private static final String FILE_RESULT_SUBMISSION_FINISHED = "detection_cq_finished_template";
 

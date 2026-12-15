@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.*;
 
 import app.bpartners.geojobs.endpoint.rest.model.Feature;
-import app.bpartners.geojobs.file.bucket.BucketComponent;
+import app.bpartners.geojobs.file.bucket.AppBucketComponent;
 import app.bpartners.geojobs.file.bucket.CustomBucketComponent;
 import app.bpartners.geojobs.repository.model.detection.Detection;
 import java.util.List;
@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import software.amazon.awssdk.services.s3.model.S3Object;
 
 class DetectionImageAttributeRetrieverTest {
-  BucketComponent bucketComponentMock = mock();
+  AppBucketComponent bucketComponentMock = mock();
   CustomBucketComponent customBucketComponentMock = mock();
   DetectionImageAttributeRetriever subject =
       new DetectionImageAttributeRetriever(bucketComponentMock, customBucketComponentMock);

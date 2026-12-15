@@ -67,10 +67,26 @@ public class CustomBucketComponent {
     return allS3Objects;
   }
 
-  @SneakyThrows
+  /** Downloads from the configured bucket, the temp file name being sanitized from the key. */
+  public File download(String bucketKey) {
+    var tempFileKey =
+        bucketKey
+            .replaceAll(",", " ")
+            .replaceAll("\\.", " ")
+            .replaceAll("\"", " ")
+            .replaceAll("'", " ")
+            .replaceAll(" ", "_");
+    return download(bucketConf.getBucketName(), bucketKey, tempFileKey);
+  }
+
   public File download(String bucketName, String bucketKey) {
+    return download(bucketName, bucketKey, bucketKey);
+  }
+
+  @SneakyThrows
+  private File download(String bucketName, String bucketKey, String tempFileKey) {
     var destination =
-        createTempFile(prefixFromBucketKey(bucketKey), suffixFromBucketKey(bucketKey));
+        createTempFile(prefixFromBucketKey(tempFileKey), suffixFromBucketKey(tempFileKey));
     FileDownload download =
         bucketConf
             .getS3TransferManager()
