@@ -66,7 +66,8 @@ task generateJavaClient(type: GenerateTask) {
     library = "native"
 
     groupId = 'app.bpartners'
-    id = 'geo-jobs-gen'
+    id = 'geojobs-9ee46da2-gen'
+    version = 'latest'
     skipValidateSpec = false
     logToStderr = true
     generateAliasAsModel = false
@@ -231,7 +232,7 @@ dependencies {
     implementation 'io.sentry:sentry-logback:7.6.0'
     implementation 'io.sentry:sentry-spring-boot-starter-jakarta:7.4.0'
     implementation 'org.springframework.boot:spring-boot-starter-security'
-implementation 'app.bpartners:geo-jobs-gen:latest'
+implementation 'app.bpartners:geojobs-9ee46da2-gen:latest'
 implementation 'org.thymeleaf:thymeleaf:3.1.1.RELEASE'
 implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.16.1'
 implementation 'org.n52.jackson:jackson-datatype-jts:1.2.10'
